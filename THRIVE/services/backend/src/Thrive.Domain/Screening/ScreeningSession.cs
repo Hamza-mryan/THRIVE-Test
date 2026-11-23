@@ -10,6 +10,8 @@ public sealed class ScreeningSession
     public DateTimeOffset StartedAtUtc { get; set; }
     public DateTimeOffset? CompletedAtUtc { get; set; }
     public int? RawScore { get; set; }
+    public int? HadsAnxietyScore { get; set; }
+    public int? HadsDepressionScore { get; set; }
     public int Revision { get; set; }
     public List<ScreeningAnswer> Answers { get; set; } = [];
 }

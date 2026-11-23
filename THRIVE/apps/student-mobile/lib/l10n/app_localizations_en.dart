@@ -240,7 +240,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clinicalToolsPending =>
-      'Clinical instruments such as HADS and PSS remain disabled until licensing and institution approval are complete.';
+      'HADS and PSS-10 working forms are available in this development preview. Clinical use remains pending verified permissions, Arabic validation and institution approval.';
 
   @override
   String get noInstruments => 'No instrument is enabled';
@@ -290,7 +290,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noHistoryBody =>
-      'Start a session from THRIVE Check. Your progress and demonstration results will appear here.';
+      'Start a session from THRIVE Check. Your saved progress and results will appear here.';
 
   @override
   String get completed => 'Completed';
@@ -789,4 +789,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get referralsIntro =>
       'Keep track of your support requests and the next step.';
+
+  @override
+  String get checkIntro =>
+      'Choose a questionnaire, review its purpose and recall period, and continue at your pace.';
+
+  @override
+  String get workingFormLabel => 'Working form';
+
+  @override
+  String get workingFormNotice =>
+      'For development review only. The Arabic wording is an unvalidated working translation. Permissions and clinical use are unverified. Raw scores do not provide a diagnosis or an immediate safety assessment.';
+
+  @override
+  String get rawResultNotice =>
+      'These are server-calculated raw scores, without clinical interpretation. They do not determine access to support.';
+
+  @override
+  String get startQuestionnaire => 'Start questionnaire';
+
+  @override
+  String instrumentQuestionCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String rawScoreValue(int score, int max) {
+    return 'Raw score: $score of $max';
+  }
+
+  @override
+  String get hadsTitle => 'Anxiety and depressive symptoms (HADS)';
+
+  @override
+  String get pss10Title => 'Perceived stress (PSS-10)';
+
+  @override
+  String get screeningVersionUnavailable =>
+      'We could not open this saved form version. Refresh your history and try again. Your saved answers have not changed.';
+
+  @override
+  String get screeningResultsTitle => 'Your check-in results';
 }

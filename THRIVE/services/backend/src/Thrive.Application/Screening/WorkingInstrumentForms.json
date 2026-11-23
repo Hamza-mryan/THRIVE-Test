@@ -1,0 +1,748 @@
+{
+  "sourceFiles": [
+    {
+      "name": "Arabic_HADS_PSS10_Translated_Working_Version.docx",
+      "language": "ar",
+      "sha256": "88fb4fc52763d00acebd336489740e785ff8c0c0a440e8f561b2344016e32016"
+    },
+    {
+      "name": "HADS_and_PSS10_Actual_Questions_English.docx",
+      "language": "en",
+      "sha256": "1865b79c2ff3c321bad48a205a4d2298f62c819cd77e485abd9221e43df970ff"
+    }
+  ],
+  "contentStatus": "SuppliedWorkingForms",
+  "notice": "User-provided working forms. Arabic wording is not an approved validated edition; permissions and clinical use are unverified. Source option annotations are stored as numeric values, not added to respondent labels.",
+  "forms": [
+    {
+      "code": "HADS",
+      "titleAr": "القلق وأعراض الاكتئاب (HADS)",
+      "titleEn": "Anxiety and depressive symptoms (HADS)",
+      "version": "hads-working-ar-en-2026-11-21-v1",
+      "isDemo": false,
+      "isWorkingDraft": true,
+      "isClinicalApproved": false,
+      "permissionsStatus": "Unverified",
+      "descriptionAr": "14 عبارة خلال الأسبوع الماضي، مع درجتين منفصلتين للقلق وأعراض الاكتئاب.",
+      "descriptionEn": "14 statements about the past week, with separate anxiety and depressive-symptom scores.",
+      "instructionsAr": "يرجى قراءة كل عبارة واختيار الإجابة الأقرب إلى شعورك خلال الأسبوع الماضي.",
+      "instructionsEn": "Please read each item and select the response that comes closest to how you have been feeling during the past week.",
+      "items": [
+        {
+          "code": "HADS-01",
+          "promptAr": "أشعر بالتوتر أو أنني مشدود الأعصاب.",
+          "promptEn": "I feel tense or wound up.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "معظم الوقت",
+              "labelEn": "Most of the time"
+            },
+            {
+              "value": 2,
+              "labelAr": "جزء كبير من الوقت",
+              "labelEn": "A lot of the time"
+            },
+            {
+              "value": 1,
+              "labelAr": "من وقت إلى آخر، أو أحياناً",
+              "labelEn": "From time to time, occasionally"
+            },
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-02",
+          "promptAr": "ما زلت أستمتع بالأشياء التي اعتدت الاستمتاع بها.",
+          "promptEn": "I still enjoy the things I used to enjoy.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "بالتأكيد بالقدر نفسه",
+              "labelEn": "Definitely as much"
+            },
+            {
+              "value": 1,
+              "labelAr": "ليس بالقدر نفسه تماماً",
+              "labelEn": "Not quite so much"
+            },
+            {
+              "value": 2,
+              "labelAr": "قليلاً فقط",
+              "labelEn": "Only a little"
+            },
+            {
+              "value": 3,
+              "labelAr": "بالكاد على الإطلاق",
+              "labelEn": "Hardly at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-03",
+          "promptAr": "ينتابني شعور بالخوف وكأن أمراً سيئاً جداً على وشك الحدوث.",
+          "promptEn": "I get a sort of frightened feeling as if something awful is about to happen.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "بالتأكيد وبدرجة شديدة جداً",
+              "labelEn": "Very definitely and quite badly"
+            },
+            {
+              "value": 2,
+              "labelAr": "نعم، ولكن ليس بدرجة شديدة",
+              "labelEn": "Yes, but not too badly"
+            },
+            {
+              "value": 1,
+              "labelAr": "قليلاً، لكن ذلك لا يقلقني",
+              "labelEn": "A little, but it doesn't worry me"
+            },
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-04",
+          "promptAr": "أستطيع الضحك ورؤية الجانب المضحك من الأمور.",
+          "promptEn": "I can laugh and see the funny side of things.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "بالقدر نفسه الذي كنت أستطيع به دائماً",
+              "labelEn": "As much as I always could"
+            },
+            {
+              "value": 1,
+              "labelAr": "أقل قليلاً مما كنت عليه",
+              "labelEn": "Not quite so much now"
+            },
+            {
+              "value": 2,
+              "labelAr": "بالتأكيد أقل مما كنت عليه",
+              "labelEn": "Definitely not so much now"
+            },
+            {
+              "value": 3,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-05",
+          "promptAr": "تراودني أفكار مقلقة.",
+          "promptEn": "Worrying thoughts go through my mind.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "جزء كبير جداً من الوقت",
+              "labelEn": "A great deal of the time"
+            },
+            {
+              "value": 2,
+              "labelAr": "جزء كبير من الوقت",
+              "labelEn": "A lot of the time"
+            },
+            {
+              "value": 1,
+              "labelAr": "من وقت إلى آخر، ولكن ليس كثيراً",
+              "labelEn": "From time to time, but not too often"
+            },
+            {
+              "value": 0,
+              "labelAr": "أحياناً فقط",
+              "labelEn": "Only occasionally"
+            }
+          ]
+        },
+        {
+          "code": "HADS-06",
+          "promptAr": "أشعر بالبهجة.",
+          "promptEn": "I feel cheerful.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            },
+            {
+              "value": 2,
+              "labelAr": "نادراً",
+              "labelEn": "Not often"
+            },
+            {
+              "value": 1,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 0,
+              "labelAr": "معظم الوقت",
+              "labelEn": "Most of the time"
+            }
+          ]
+        },
+        {
+          "code": "HADS-07",
+          "promptAr": "أستطيع الجلوس بهدوء والشعور بالاسترخاء.",
+          "promptEn": "I can sit at ease and feel relaxed.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "بالتأكيد",
+              "labelEn": "Definitely"
+            },
+            {
+              "value": 1,
+              "labelAr": "عادةً",
+              "labelEn": "Usually"
+            },
+            {
+              "value": 2,
+              "labelAr": "نادراً",
+              "labelEn": "Not often"
+            },
+            {
+              "value": 3,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-08",
+          "promptAr": "أشعر وكأنني أتحرك أو أؤدي الأمور ببطء.",
+          "promptEn": "I feel as if I am slowed down.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "تقريباً طوال الوقت",
+              "labelEn": "Nearly all the time"
+            },
+            {
+              "value": 2,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            },
+            {
+              "value": 1,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-09",
+          "promptAr": "ينتابني شعور بالخوف يشبه الإحساس بالفراشات في المعدة.",
+          "promptEn": "I get a sort of frightened feeling like 'butterflies' in the stomach.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            },
+            {
+              "value": 1,
+              "labelAr": "أحياناً",
+              "labelEn": "Occasionally"
+            },
+            {
+              "value": 2,
+              "labelAr": "غالباً إلى حد ما",
+              "labelEn": "Quite often"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "HADS-10",
+          "promptAr": "فقدت الاهتمام بمظهري الخارجي.",
+          "promptEn": "I have lost interest in my appearance.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "بالتأكيد",
+              "labelEn": "Definitely"
+            },
+            {
+              "value": 2,
+              "labelAr": "لا أعتني بمظهري كما ينبغي",
+              "labelEn": "I don't take so much care as I should"
+            },
+            {
+              "value": 1,
+              "labelAr": "ربما لا أعتني به بالقدر السابق نفسه",
+              "labelEn": "I may not take quite as much care"
+            },
+            {
+              "value": 0,
+              "labelAr": "أعتني به بالقدر نفسه الذي اعتدت عليه",
+              "labelEn": "I take just as much care as ever"
+            }
+          ]
+        },
+        {
+          "code": "HADS-11",
+          "promptAr": "أشعر بالتململ وكأن عليّ أن أكون في حركة مستمرة.",
+          "promptEn": "I feel restless as if I have to be on the move.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "بدرجة كبيرة جداً",
+              "labelEn": "Very much indeed"
+            },
+            {
+              "value": 2,
+              "labelAr": "بدرجة كبيرة إلى حد ما",
+              "labelEn": "Quite a lot"
+            },
+            {
+              "value": 1,
+              "labelAr": "ليس كثيراً",
+              "labelEn": "Not very much"
+            },
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-12",
+          "promptAr": "أتطلع إلى الأمور القادمة بشعور من المتعة.",
+          "promptEn": "I look forward with enjoyment to things.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "بالقدر نفسه الذي اعتدت عليه",
+              "labelEn": "As much as I ever did"
+            },
+            {
+              "value": 1,
+              "labelAr": "أقل مما اعتدت عليه إلى حد ما",
+              "labelEn": "Rather less than I used to"
+            },
+            {
+              "value": 2,
+              "labelAr": "أقل بالتأكيد مما اعتدت عليه",
+              "labelEn": "Definitely less than I used to"
+            },
+            {
+              "value": 3,
+              "labelAr": "بالكاد على الإطلاق",
+              "labelEn": "Hardly at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-13",
+          "promptAr": "تنتابني نوبات مفاجئة من الهلع.",
+          "promptEn": "I get sudden feelings of panic.",
+          "options": [
+            {
+              "value": 3,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often indeed"
+            },
+            {
+              "value": 2,
+              "labelAr": "غالباً",
+              "labelEn": "Quite often"
+            },
+            {
+              "value": 1,
+              "labelAr": "ليس غالباً",
+              "labelEn": "Not very often"
+            },
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Not at all"
+            }
+          ]
+        },
+        {
+          "code": "HADS-14",
+          "promptAr": "أستطيع الاستمتاع بقراءة كتاب جيد أو الاستماع إلى الراديو أو مشاهدة التلفاز.",
+          "promptEn": "I can enjoy a good book or radio or TV programme.",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "غالباً",
+              "labelEn": "Often"
+            },
+            {
+              "value": 1,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 2,
+              "labelAr": "نادراً",
+              "labelEn": "Not often"
+            },
+            {
+              "value": 3,
+              "labelAr": "نادراً جداً",
+              "labelEn": "Very seldom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PSS-10",
+      "titleAr": "الضغط النفسي المُدرَك (PSS-10)",
+      "titleEn": "Perceived stress (PSS-10)",
+      "version": "pss10-working-ar-en-2026-11-21-v1",
+      "isDemo": false,
+      "isWorkingDraft": true,
+      "isClinicalApproved": false,
+      "permissionsStatus": "Unverified",
+      "descriptionAr": "10 أسئلة عن المشاعر والأفكار خلال الشهر الماضي، مع درجة للضغط النفسي المُدرَك.",
+      "descriptionEn": "10 questions about feelings and thoughts during the last month, with a perceived-stress score.",
+      "instructionsAr": "تتعلق الأسئلة التالية بأفكارك ومشاعرك خلال الشهر الماضي. يرجى تحديد عدد المرات التي شعرت فيها أو فكرت بالطريقة المذكورة في كل سؤال.",
+      "instructionsEn": "The questions in this scale ask about your feelings and thoughts during the last month. For each question, indicate how often you felt or thought a certain way.",
+      "items": [
+        {
+          "code": "PSS10-01",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بالانزعاج بسبب حدوث أمر غير متوقع؟",
+          "promptEn": "In the last month, how often have you been upset because of something that happened unexpectedly?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-02",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بأنك غير قادر على التحكم في الأمور المهمة في حياتك؟",
+          "promptEn": "In the last month, how often have you felt that you were unable to control the important things in your life?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-03",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بالتوتر والضغط النفسي؟",
+          "promptEn": "In the last month, how often have you felt nervous and stressed?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-04",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بالثقة في قدرتك على التعامل مع مشكلاتك الشخصية؟",
+          "promptEn": "In the last month, how often have you felt confident about your ability to handle your personal problems?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-05",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بأن الأمور تسير كما تريد؟",
+          "promptEn": "In the last month, how often have you felt that things were going your way?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-06",
+          "promptAr": "خلال الشهر الماضي، كم مرة وجدت أنك غير قادر على التكيف مع جميع الأمور التي كان عليك القيام بها؟",
+          "promptEn": "In the last month, how often have you found that you could not cope with all the things that you had to do?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-07",
+          "promptAr": "خلال الشهر الماضي، كم مرة تمكنت من السيطرة على الأمور المزعجة في حياتك؟",
+          "promptEn": "In the last month, how often have you been able to control irritations in your life?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-08",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بأنك مسيطر على مجريات الأمور؟",
+          "promptEn": "In the last month, how often have you felt that you were on top of things?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-09",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بالغضب بسبب أمور حدثت خارج نطاق سيطرتك؟",
+          "promptEn": "In the last month, how often have you been angered because of things that happened that were outside of your control?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        },
+        {
+          "code": "PSS10-10",
+          "promptAr": "خلال الشهر الماضي، كم مرة شعرت بأن الصعوبات تتراكم بدرجة كبيرة بحيث لا تستطيع التغلب عليها؟",
+          "promptEn": "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?",
+          "options": [
+            {
+              "value": 0,
+              "labelAr": "أبداً",
+              "labelEn": "Never"
+            },
+            {
+              "value": 1,
+              "labelAr": "نادراً تقريباً",
+              "labelEn": "Almost never"
+            },
+            {
+              "value": 2,
+              "labelAr": "أحياناً",
+              "labelEn": "Sometimes"
+            },
+            {
+              "value": 3,
+              "labelAr": "غالباً",
+              "labelEn": "Fairly often"
+            },
+            {
+              "value": 4,
+              "labelAr": "غالباً جداً",
+              "labelEn": "Very often"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

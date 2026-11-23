@@ -28,49 +28,74 @@ Future<void> mount(WidgetTester tester, String locale, ThriveApi api) async {
 
 void main() {
   for (final locale in ['ar', 'en']) {
-    for (final failure in ['connection', 'unauthorized', 'unavailable', 'timeout']) {
-      testWidgets('$failure feedback is safe, announced and retryable in $locale', (tester) async {
-        tester.view.physicalSize = const Size(320, 700);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
-        var calls = 0;
-        final api = ThriveApi(
-          baseUrl: Uri.parse('http://localhost:5280'),
-          client: MockClient((request) async {
-            expect(request.method, 'GET');
-            if (++calls > 1) return http.Response('{}', 200);
-            if (failure == 'timeout') return Completer<http.Response>().future;
-            if (failure == 'connection') throw http.ClientException('SENSITIVE_SERVER_SENTINEL');
-            return http.Response('SENSITIVE_SERVER_SENTINEL', failure == 'unauthorized' ? 401 : 503);
-          }),
-        );
-        addTearDown(api.close);
-        await mount(tester, locale, api);
-        if (failure == 'timeout') await tester.pump(const Duration(seconds: 13));
-        await tester.pumpAndSettle();
-        final l = await AppLocalizations.delegate.load(Locale(locale));
-        final expected = failure == 'unauthorized'
-            ? l.sessionError
-            : failure == 'unavailable'
-            ? l.actionError
-            : l.connectionError;
-        expect(find.text(expected), findsOneWidget);
-        expect(find.textContaining('SENSITIVE_SERVER_SENTINEL'), findsNothing);
-        expect(
-          find.byWidgetPredicate((widget) => widget is Semantics && widget.properties.liveRegion == true),
-          findsOneWidget,
-        );
-        await tester.ensureVisible(find.text(l.retry));
-        await tester.tap(find.text(l.retry));
-        await tester.pumpAndSettle();
-        expect(find.text('Loaded synthetic content'), findsOneWidget);
-        expect(calls, 2);
-        expect(tester.takeException(), isNull);
-      });
+    for (final failure in [
+      'connection',
+      'unauthorized',
+      'unavailable',
+      'timeout',
+    ]) {
+      testWidgets(
+        '$failure feedback is safe, announced and retryable in $locale',
+        (tester) async {
+          tester.view.physicalSize = const Size(320, 700);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          var calls = 0;
+          final api = ThriveApi(
+            baseUrl: Uri.parse('http://localhost:5280'),
+            client: MockClient((request) async {
+              expect(request.method, 'GET');
+              if (++calls > 1) return http.Response('{}', 200);
+              if (failure == 'timeout') {
+                return Completer<http.Response>().future;
+              }
+              if (failure == 'connection') {
+                throw http.ClientException('SENSITIVE_SERVER_SENTINEL');
+              }
+              return http.Response(
+                'SENSITIVE_SERVER_SENTINEL',
+                failure == 'unauthorized' ? 401 : 503,
+              );
+            }),
+          );
+          addTearDown(api.close);
+          await mount(tester, locale, api);
+          if (failure == 'timeout') {
+            await tester.pump(const Duration(seconds: 13));
+          }
+          await tester.pumpAndSettle();
+          final l = await AppLocalizations.delegate.load(Locale(locale));
+          final expected = failure == 'unauthorized'
+              ? l.sessionError
+              : failure == 'unavailable'
+              ? l.actionError
+              : l.connectionError;
+          expect(find.text(expected), findsOneWidget);
+          expect(
+            find.textContaining('SENSITIVE_SERVER_SENTINEL'),
+            findsNothing,
+          );
+          expect(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is Semantics && widget.properties.liveRegion == true,
+            ),
+            findsOneWidget,
+          );
+          await tester.ensureVisible(find.text(l.retry));
+          await tester.tap(find.text(l.retry));
+          await tester.pumpAndSettle();
+          expect(find.text('Loaded synthetic content'), findsOneWidget);
+          expect(calls, 2);
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
 
-    testWidgets('slow loading stays explicit and completes in $locale', (tester) async {
+    testWidgets('slow loading stays explicit and completes in $locale', (
+      tester,
+    ) async {
       final response = Completer<http.Response>();
       final api = ThriveApi(
         baseUrl: Uri.parse('http://localhost:5280'),

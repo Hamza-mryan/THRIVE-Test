@@ -427,6 +427,12 @@ namespace Thrive.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("CompletedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("HadsAnxietyScore")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("HadsDepressionScore")
+                        .HasColumnType("integer");
+
                     b.Property<string>("InstrumentCode")
                         .IsRequired()
                         .HasMaxLength(80)

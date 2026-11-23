@@ -86,7 +86,8 @@ void main() {
       (tester) async {
         tester.view.physicalSize = configuration.size;
         tester.view.devicePixelRatio = 1;
-        tester.platformDispatcher.textScaleFactorTestValue = configuration.scale;
+        tester.platformDispatcher.textScaleFactorTestValue =
+            configuration.scale;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

@@ -24,40 +24,66 @@ class HistoryScreen extends StatelessWidget {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => FeatureScaffold(
-            title: AppLocalizations.of(context).resultTitle,
+            title: session.result!.isDemo
+                ? AppLocalizations.of(context).resultTitle
+                : AppLocalizations.of(context).screeningResultsTitle,
             child: ResultContent(result: session.result!),
           ),
         ),
       );
     } else {
       try {
-        final instruments = await repository.instruments();
-        final matching = instruments.where(
-          (instrument) => instrument.code == session.instrumentCode,
-        );
+        final current = await repository.session(session.id);
         if (!context.mounted) return;
-        if (matching.isEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context).noInstruments)),
+        if (current.result != null) {
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => FeatureScaffold(
+                title: current.result!.isDemo
+                    ? AppLocalizations.of(context).resultTitle
+                    : AppLocalizations.of(context).screeningResultsTitle,
+                child: ResultContent(result: current.result!),
+              ),
+            ),
           );
+          reload();
           return;
         }
-        final current = await repository.session(session.id);
+        final instruments = await repository.instruments();
+        final matching = instruments.where(
+          (instrument) =>
+              instrument.code == current.instrumentCode &&
+              instrument.version == current.instrumentVersion,
+        );
+        final instrument = matching.isNotEmpty
+            ? matching.first
+            : await repository.instrumentVersion(
+                current.instrumentCode,
+                current.instrumentVersion,
+              );
         if (!context.mounted) return;
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => QuestionnaireScreen(
               repository: repository,
-              instrument: matching.first,
+              instrument: instrument,
               session: current,
             ),
           ),
         );
       } catch (error) {
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(requestError(context, error))));
+          final l = AppLocalizations.of(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                error is InstrumentVersionUnavailable
+                    ? l.screeningVersionUnavailable
+                    : requestError(context, error),
+              ),
+              action: SnackBarAction(label: l.refresh, onPressed: reload),
+            ),
+          );
         }
       }
     }
@@ -131,9 +157,10 @@ class HistoryScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                session.instrumentCode == 'DEMO-CHECK'
-                                    ? l.demoLabel
-                                    : session.instrumentCode,
+                                screeningInstrumentTitle(
+                                  context,
+                                  session.instrumentCode,
+                                ),
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                               const SizedBox(height: 4),

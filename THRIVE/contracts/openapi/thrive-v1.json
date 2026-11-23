@@ -5,6 +5,18 @@
     "version": "1.0.0"
   },
   "paths": {
+    "/health/isolation": {
+      "get": {
+        "tags": [
+          "Thrive.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/health/live": {
       "get": {
         "tags": [
@@ -275,6 +287,41 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/instruments/{code}/versions/{version}": {
+      "get": {
+        "tags": [
+          "Screening"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         },
         "security": [
@@ -1226,6 +1273,7 @@
           "value": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
+              "null",
               "integer",
               "string"
             ],
@@ -1409,6 +1457,27 @@
             "items": {
               "$ref": "#/components/schemas/InstrumentItem"
             }
+          },
+          "descriptionAr": {
+            "type": "string"
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "instructionsAr": {
+            "type": "string"
+          },
+          "instructionsEn": {
+            "type": "string"
+          },
+          "isWorkingDraft": {
+            "type": "boolean"
+          },
+          "isClinicalApproved": {
+            "type": "boolean"
+          },
+          "permissionsStatus": {
+            "type": "string"
           }
         }
       },
@@ -1782,6 +1851,7 @@
           "rawScore": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
+              "null",
               "integer",
               "string"
             ],
@@ -1790,6 +1860,7 @@
           "maxScore": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
+              "null",
               "integer",
               "string"
             ],
@@ -1810,6 +1881,56 @@
           },
           "isDemo": {
             "type": "boolean"
+          },
+          "components": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ScreeningScoreComponentResponse"
+            }
+          },
+          "isWorkingDraft": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ScreeningScoreComponentResponse": {
+        "required": [
+          "code",
+          "labelAr",
+          "labelEn",
+          "rawScore",
+          "maxScore"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "labelAr": {
+            "type": "string"
+          },
+          "labelEn": {
+            "type": "string"
+          },
+          "rawScore": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxScore": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -2057,6 +2178,12 @@
         "properties": {
           "instrumentCode": {
             "type": "string"
+          },
+          "instrumentVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

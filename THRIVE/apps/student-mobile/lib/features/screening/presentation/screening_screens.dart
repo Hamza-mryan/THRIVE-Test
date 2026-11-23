@@ -14,6 +14,16 @@ import '../data/screening_repository.dart';
 bool _isArabic(BuildContext context) =>
     Localizations.localeOf(context).languageCode == 'ar';
 
+String screeningInstrumentTitle(BuildContext context, String code) {
+  final l = AppLocalizations.of(context);
+  return switch (code) {
+    'HADS' => l.hadsTitle,
+    'PSS-10' => l.pss10Title,
+    'DEMO-CHECK' => l.demoLabel,
+    _ => code,
+  };
+}
+
 class ScreeningScreen extends StatelessWidget {
   const ScreeningScreen({required this.repository, super.key});
   final ScreeningRepository repository;
@@ -26,13 +36,16 @@ class ScreeningScreen extends StatelessWidget {
         children: [
           FeatureIntro(
             title: l.checkTitle,
-            body: l.demoCheckNotice,
+            body: l.checkIntro,
             icon: Icons.fact_check_outlined,
           ),
           const SizedBox(height: 20),
           if (instruments.isEmpty)
             EmptyContent(title: l.noInstruments, body: l.clinicalToolsPending),
-          for (final instrument in instruments) ...[
+          for (final instrument in [
+            ...instruments.where((instrument) => !instrument.isDemo),
+            ...instruments.where((instrument) => instrument.isDemo),
+          ]) ...[
             _InstrumentCard(repository: repository, instrument: instrument),
             const SizedBox(height: 16),
           ],
@@ -60,7 +73,10 @@ class _InstrumentCardState extends State<_InstrumentCard> {
       error = null;
     });
     try {
-      final session = await widget.repository.start(widget.instrument.code);
+      final session = await widget.repository.start(
+        widget.instrument.code,
+        version: widget.instrument.version,
+      );
       if (!mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -98,15 +114,49 @@ class _InstrumentCardState extends State<_InstrumentCard> {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 8),
-          Text(l.demoCheckNotice),
+          if (widget.instrument.descriptionAr.isNotEmpty ||
+              widget.instrument.descriptionEn.isNotEmpty) ...[
+            Text(
+              _isArabic(context)
+                  ? widget.instrument.descriptionAr
+                  : widget.instrument.descriptionEn,
+            ),
+            const SizedBox(height: 12),
+          ],
+          Text(l.instrumentQuestionCount(widget.instrument.items.length)),
+          if (widget.instrument.instructionsAr.isNotEmpty ||
+              widget.instrument.instructionsEn.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              _isArabic(context)
+                  ? widget.instrument.instructionsAr
+                  : widget.instrument.instructionsEn,
+            ),
+          ],
+          const SizedBox(height: 12),
+          if (widget.instrument.isWorkingDraft)
+            InlineNotice(text: l.workingFormNotice)
+          else if (widget.instrument.isDemo)
+            Text(l.demoCheckNotice),
           const SizedBox(height: 18),
           FilledButton(
             onPressed: busy ? null : start,
-            child: Text(busy ? l.loading : l.startCheck),
+            child: Text(
+              busy
+                  ? l.loading
+                  : widget.instrument.isDemo
+                  ? l.startCheck
+                  : l.startQuestionnaire,
+            ),
           ),
           if (error != null) ...[
             const SizedBox(height: 12),
-            InlineNotice(text: requestError(context, error), isError: true),
+            InlineNotice(
+              text: error is InstrumentVersionUnavailable
+                  ? l.screeningVersionUnavailable
+                  : requestError(context, error),
+              isError: true,
+            ),
           ],
         ],
       ),
@@ -152,7 +202,36 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
             ? ResultContent(result: result)
             : PageContent(
                 children: [
-                  StatusPill(label: l.demoLabel, icon: Icons.science_outlined),
+                  if (!widget.instrument.isDemo) ...[
+                    Text(
+                      _isArabic(context)
+                          ? widget.instrument.titleAr
+                          : widget.instrument.titleEn,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  if (widget.instrument.isDemo ||
+                      widget.instrument.isWorkingDraft)
+                    StatusPill(
+                      label: widget.instrument.isWorkingDraft
+                          ? l.workingFormLabel
+                          : l.demoLabel,
+                      icon: Icons.science_outlined,
+                    ),
+                  if (widget.instrument.isWorkingDraft) ...[
+                    const SizedBox(height: 12),
+                    InlineNotice(text: l.workingFormNotice),
+                  ],
+                  if (widget.instrument.instructionsAr.isNotEmpty ||
+                      widget.instrument.instructionsEn.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      _isArabic(context)
+                          ? widget.instrument.instructionsAr
+                          : widget.instrument.instructionsEn,
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Text(
                     l.questionProgress(
@@ -276,25 +355,59 @@ class ResultContent extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return PageContent(
       children: [
-        StatusPill(label: l.demoLabel, icon: Icons.science_outlined),
+        if (result.isDemo || result.isWorkingDraft)
+          StatusPill(
+            label: result.isWorkingDraft ? l.workingFormLabel : l.demoLabel,
+            icon: Icons.science_outlined,
+          ),
         const SizedBox(height: 20),
         FeatureIntro(
-          title: l.resultTitle,
-          body: l.demoCheckNotice,
+          title: result.isDemo
+              ? l.resultTitle
+              : screeningInstrumentTitle(context, result.instrumentCode),
+          body: result.isWorkingDraft ? l.rawResultNotice : l.demoCheckNotice,
           icon: Icons.task_alt_rounded,
         ),
         const SizedBox(height: 16),
+        if (result.isWorkingDraft) ...[
+          InlineNotice(text: l.workingFormNotice),
+          const SizedBox(height: 16),
+        ],
         SurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Icon(Icons.task_alt, size: 48, color: ThriveColors.teal),
               const SizedBox(height: 18),
-              Text(
-                l.technicalTotal(result.rawScore, result.maxScore),
-                style: Theme.of(context).textTheme.titleLarge,
-                textAlign: TextAlign.center,
-              ),
+              if (result.isDemo &&
+                  result.rawScore != null &&
+                  result.maxScore != null)
+                Text(
+                  l.technicalTotal(result.rawScore!, result.maxScore!),
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                )
+              else if (result.components.isNotEmpty)
+                for (final component in result.components) ...[
+                  Text(
+                    _isArabic(context) ? component.labelAr : component.labelEn,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.rawScoreValue(component.rawScore, component.maxScore),
+                    style: Theme.of(context).textTheme.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                ]
+              else if (result.rawScore != null && result.maxScore != null)
+                Text(
+                  l.technicalTotal(result.rawScore!, result.maxScore!),
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
               const SizedBox(height: 16),
               Text(_isArabic(context) ? result.reasonAr : result.reasonEn),
               const SizedBox(height: 16),

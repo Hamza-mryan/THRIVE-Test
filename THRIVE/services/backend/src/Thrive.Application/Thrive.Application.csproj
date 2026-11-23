@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="../Thrive.Domain/Thrive.Domain.csproj" />
+    <EmbeddedResource Include="Screening/WorkingInstrumentForms.json" />
   </ItemGroup>
 </Project>

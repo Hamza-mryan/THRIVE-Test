@@ -8,6 +8,11 @@ class ScreeningController extends ChangeNotifier {
     required this.instrument,
     required this.session,
   }) {
+    if (session.instrumentCode != instrument.code ||
+        session.instrumentVersion.isNotEmpty &&
+            session.instrumentVersion != instrument.version) {
+      throw const InstrumentVersionUnavailable();
+    }
     final firstUnanswered = instrument.items.indexWhere(
       (item) => !session.answers.containsKey(item.code),
     );

@@ -32,6 +32,14 @@ _Avoid_: Sign-in session, diagnosis
 A synthetic product-usability check-in used to test the experience. Its technical total has no psychological or diagnostic meaning.
 _Avoid_: Clinical assessment, risk category
 
+**Working form — نسخة العمل للمراجعة**:
+A supplied questionnaire form used to review the Test experience while its exact wording, language validation and authorized clinical use remain unconfirmed. It is distinct from the product-usability demonstration.
+_Avoid_: Approved clinical instrument, validated Arabic version
+
+**Raw scale score — الدرجة الخام للمقياس**:
+The numerical value calculated from a completed version of a questionnaire's response key. HADS anxiety and depression have separate scores; a raw score alone is not a diagnosis or an urgency decision.
+_Avoid_: Diagnosis, risk level, combined HADS severity
+
 **Guide resource — مورد إرشادي**:
 A versioned piece of public guidance with a publication state and source. Downloading public guidance does not mean storing student responses.
 

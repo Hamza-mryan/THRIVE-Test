@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @clinicalToolsPending.
   ///
   /// In en, this message translates to:
-  /// **'Clinical instruments such as HADS and PSS remain disabled until licensing and institution approval are complete.'**
+  /// **'HADS and PSS-10 working forms are available in this development preview. Clinical use remains pending verified permissions, Arabic validation and institution approval.'**
   String get clinicalToolsPending;
 
   /// No description provided for @noInstruments.
@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @noHistoryBody.
   ///
   /// In en, this message translates to:
-  /// **'Start a session from THRIVE Check. Your progress and demonstration results will appear here.'**
+  /// **'Start a session from THRIVE Check. Your saved progress and results will appear here.'**
   String get noHistoryBody;
 
   /// No description provided for @completed.
@@ -1477,6 +1477,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep track of your support requests and the next step.'**
   String get referralsIntro;
+
+  /// No description provided for @checkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a questionnaire, review its purpose and recall period, and continue at your pace.'**
+  String get checkIntro;
+
+  /// No description provided for @workingFormLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Working form'**
+  String get workingFormLabel;
+
+  /// No description provided for @workingFormNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'For development review only. The Arabic wording is an unvalidated working translation. Permissions and clinical use are unverified. Raw scores do not provide a diagnosis or an immediate safety assessment.'**
+  String get workingFormNotice;
+
+  /// No description provided for @rawResultNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'These are server-calculated raw scores, without clinical interpretation. They do not determine access to support.'**
+  String get rawResultNotice;
+
+  /// No description provided for @startQuestionnaire.
+  ///
+  /// In en, this message translates to:
+  /// **'Start questionnaire'**
+  String get startQuestionnaire;
+
+  /// No description provided for @instrumentQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String instrumentQuestionCount(int count);
+
+  /// No description provided for @rawScoreValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw score: {score} of {max}'**
+  String rawScoreValue(int score, int max);
+
+  /// No description provided for @hadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxiety and depressive symptoms (HADS)'**
+  String get hadsTitle;
+
+  /// No description provided for @pss10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Perceived stress (PSS-10)'**
+  String get pss10Title;
+
+  /// No description provided for @screeningVersionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not open this saved form version. Refresh your history and try again. Your saved answers have not changed.'**
+  String get screeningVersionUnavailable;
+
+  /// No description provided for @screeningResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in results'**
+  String get screeningResultsTitle;
 }
 
 class _AppLocalizationsDelegate

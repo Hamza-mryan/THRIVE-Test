@@ -21,11 +21,12 @@ public sealed class FunctionalApiTests
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/v1/instruments")).StatusCode);
         await Consent(client);
         var instruments = (await client.GetFromJsonAsync<Instrument[]>("/api/v1/instruments"))!;
-        Assert.Single(instruments!);
+        Assert.Equal(3, instruments.Length);
+        var demo = Assert.Single(instruments, instrument => instrument.Code == DemoInstrument.Code);
         var session = await Start(client);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsync($"/api/v1/screening/sessions/{session.Id}/submit", null)).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync($"/api/v1/screening/sessions/{session.Id}/answers/navigation", new AnswerRequest(9))).StatusCode);
-        foreach (var item in instruments[0].Items)
+        foreach (var item in demo.Items)
             (await client.PutAsJsonAsync($"/api/v1/screening/sessions/{session.Id}/answers/{item.Code}", new AnswerRequest(2))).EnsureSuccessStatusCode();
         var restored = await client.GetFromJsonAsync<SessionResponse>($"/api/v1/screening/sessions/{session.Id}");
         Assert.Equal(3, restored!.Answers.Length);

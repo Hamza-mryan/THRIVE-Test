@@ -234,7 +234,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clinicalToolsPending =>
-      'أدوات الفحص النفسي المعتمدة مثل HADS وPSS غير مفعّلة حتى اكتمال الترخيص واعتماد الجامعة.';
+      'تتوفر نسختا العمل من HADS وPSS-10 في المعاينة التطويرية. يبقى الاستخدام السريري معلقًا حتى التحقق من الإذن وصلاحية النسخة العربية واعتماد الجامعة.';
 
   @override
   String get noInstruments => 'لا توجد أداة مفعّلة حاليًا';
@@ -284,7 +284,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noHistoryBody =>
-      'ابدأ جولة من THRIVE Check، وستجد تقدمك ونتائجك التجريبية هنا.';
+      'ابدأ جلسة من THRIVE Check. سيظهر هنا تقدمك المحفوظ ونتائجك.';
 
   @override
   String get completed => 'مكتملة';
@@ -782,4 +782,45 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get referralsIntro =>
       'تابع طلبات الدعم والخطوة التالية، في مكان واحد.';
+
+  @override
+  String get checkIntro =>
+      'اختر الاستبيان، واقرأ غرضه والفترة التي تتناولها الإجابات، ثم تابع بالوتيرة التي تناسبك.';
+
+  @override
+  String get workingFormLabel => 'نسخة عمل';
+
+  @override
+  String get workingFormNotice =>
+      'للمراجعة التطويرية فقط. الصياغة العربية ترجمة عمل لم يُتحقق من صلاحيتها. لم يُتحقق من إذن الاستخدام أو الاعتماد السريري. الدرجات الخام لا تقدم تشخيصًا أو تقييمًا للأمان الفوري.';
+
+  @override
+  String get rawResultNotice =>
+      'هذه درجات خام يحسبها الخادم دون تفسير سريري، ولا تحدد إمكانية الوصول إلى الدعم.';
+
+  @override
+  String get startQuestionnaire => 'ابدأ الاستبيان';
+
+  @override
+  String instrumentQuestionCount(int count) {
+    return '$count سؤالًا';
+  }
+
+  @override
+  String rawScoreValue(int score, int max) {
+    return 'الدرجة الخام: $score من $max';
+  }
+
+  @override
+  String get hadsTitle => 'القلق وأعراض الاكتئاب (HADS)';
+
+  @override
+  String get pss10Title => 'الضغط المُدرَك (PSS-10)';
+
+  @override
+  String get screeningVersionUnavailable =>
+      'تعذر فتح نسخة هذا الاستبيان المحفوظ. حدّث السجل وحاول مجددًا. لم تتغير إجاباتك المحفوظة.';
+
+  @override
+  String get screeningResultsTitle => 'نتائج جلساتك';
 }

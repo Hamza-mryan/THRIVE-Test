@@ -1,9 +1,5 @@
 namespace Thrive.Application.Screening;
 
-public sealed record InstrumentOption(int Value, string LabelAr, string LabelEn);
-public sealed record InstrumentItem(string Code, string PromptAr, string PromptEn, InstrumentOption[] Options);
-public sealed record Instrument(string Code, string TitleAr, string TitleEn, string Version, bool IsDemo, InstrumentItem[] Items);
-
 public static class DemoInstrument
 {
     public const string Code = "DEMO-CHECK";

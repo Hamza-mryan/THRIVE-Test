@@ -35,14 +35,28 @@ class Instrument {
     this.titleEn,
     this.version,
     this.isDemo,
-    this.items,
-  );
+    this.items, {
+    this.descriptionAr = '',
+    this.descriptionEn = '',
+    this.instructionsAr = '',
+    this.instructionsEn = '',
+    this.isWorkingDraft = false,
+    this.isClinicalApproved = false,
+    this.permissionsStatus = 'Unverified',
+  });
   final String code;
   final String titleAr;
   final String titleEn;
   final String version;
   final bool isDemo;
   final List<InstrumentItem> items;
+  final String descriptionAr;
+  final String descriptionEn;
+  final String instructionsAr;
+  final String instructionsEn;
+  final bool isWorkingDraft;
+  final bool isClinicalApproved;
+  final String permissionsStatus;
   factory Instrument.fromJson(Map<String, dynamic> json) => Instrument(
     json['code'] as String,
     json['titleAr'] as String,
@@ -52,7 +66,37 @@ class Instrument {
     (json['items'] as List)
         .map((x) => InstrumentItem.fromJson(x as Map<String, dynamic>))
         .toList(),
+    descriptionAr: json['descriptionAr'] as String? ?? '',
+    descriptionEn: json['descriptionEn'] as String? ?? '',
+    instructionsAr: json['instructionsAr'] as String? ?? '',
+    instructionsEn: json['instructionsEn'] as String? ?? '',
+    isWorkingDraft: json['isWorkingDraft'] as bool? ?? false,
+    isClinicalApproved: json['isClinicalApproved'] as bool? ?? false,
+    permissionsStatus: json['permissionsStatus'] as String? ?? 'Unverified',
   );
+}
+
+class ScreeningScoreComponent {
+  const ScreeningScoreComponent({
+    required this.code,
+    required this.labelAr,
+    required this.labelEn,
+    required this.rawScore,
+    required this.maxScore,
+  });
+  final String code;
+  final String labelAr;
+  final String labelEn;
+  final int rawScore;
+  final int maxScore;
+  factory ScreeningScoreComponent.fromJson(Map<String, dynamic> json) =>
+      ScreeningScoreComponent(
+        code: json['code'] as String,
+        labelAr: json['labelAr'] as String,
+        labelEn: json['labelEn'] as String,
+        rawScore: json['rawScore'] as int,
+        maxScore: json['maxScore'] as int,
+      );
 }
 
 class ScreeningResult {
@@ -65,25 +109,42 @@ class ScreeningResult {
     required this.ruleVersion,
     required this.createdAtUtc,
     required this.isDemo,
+    this.instrumentCode = '',
+    this.state = '',
+    this.isWorkingDraft = false,
+    this.components = const [],
   });
   final String sessionId;
-  final int rawScore;
-  final int maxScore;
+  final String instrumentCode;
+  final String state;
+  final int? rawScore;
+  final int? maxScore;
   final String reasonAr;
   final String reasonEn;
   final String ruleVersion;
   final DateTime createdAtUtc;
   final bool isDemo;
+  final bool isWorkingDraft;
+  final List<ScreeningScoreComponent> components;
   factory ScreeningResult.fromJson(Map<String, dynamic> json) =>
       ScreeningResult(
         sessionId: json['sessionId'] as String,
-        rawScore: json['rawScore'] as int,
-        maxScore: json['maxScore'] as int,
+        rawScore: json['rawScore'] as int?,
+        maxScore: json['maxScore'] as int?,
         reasonAr: json['reasonAr'] as String,
         reasonEn: json['reasonEn'] as String,
         ruleVersion: json['ruleVersion'] as String,
         createdAtUtc: DateTime.parse(json['createdAtUtc'] as String),
         isDemo: json['isDemo'] as bool,
+        instrumentCode: json['instrumentCode'] as String? ?? '',
+        state: json['state'] as String? ?? '',
+        isWorkingDraft: json['isWorkingDraft'] as bool? ?? false,
+        components: (json['components'] as List? ?? const [])
+            .map(
+              (x) =>
+                  ScreeningScoreComponent.fromJson(x as Map<String, dynamic>),
+            )
+            .toList(),
       );
 }
 
@@ -95,9 +156,11 @@ class ScreeningSession {
     required this.startedAtUtc,
     required this.answers,
     this.result,
+    this.instrumentVersion = '',
   });
   final String id;
   final String instrumentCode;
+  final String instrumentVersion;
   final String status;
   final DateTime startedAtUtc;
   final Map<String, int> answers;
@@ -107,6 +170,7 @@ class ScreeningSession {
       ScreeningSession(
         id: json['id'] as String,
         instrumentCode: json['instrumentCode'] as String,
+        instrumentVersion: json['instrumentVersion'] as String? ?? '',
         status: json['status'] as String,
         startedAtUtc: DateTime.parse(json['startedAtUtc'] as String),
         answers: {
@@ -120,6 +184,10 @@ class ScreeningSession {
       );
 }
 
+class InstrumentVersionUnavailable implements Exception {
+  const InstrumentVersionUnavailable();
+}
+
 class ScreeningRepository {
   ScreeningRepository(this.api);
   final ThriveApi api;
@@ -127,14 +195,42 @@ class ScreeningRepository {
       (await api.request('GET', '/api/v1/instruments') as List)
           .map((x) => Instrument.fromJson(x as Map<String, dynamic>))
           .toList();
-  Future<ScreeningSession> start(String code) async =>
-      ScreeningSession.fromJson(
+  Future<Instrument> instrumentVersion(String code, String version) async {
+    if (version.isEmpty) throw const InstrumentVersionUnavailable();
+    try {
+      final instrument = Instrument.fromJson(
         await api.request(
-          'POST',
-          '/api/v1/screening/sessions',
-          body: {'instrumentCode': code},
+          'GET',
+          '/api/v1/instruments/${Uri.encodeComponent(code)}/versions/${Uri.encodeComponent(version)}',
         ) as Map<String, dynamic>,
       );
+      if (instrument.code != code || instrument.version != version) {
+        throw const InstrumentVersionUnavailable();
+      }
+      return instrument;
+    } on ApiFailure catch (error) {
+      if (error.kind == ApiFailureKind.unavailable) {
+        throw const InstrumentVersionUnavailable();
+      }
+      rethrow;
+    }
+  }
+
+  Future<ScreeningSession> start(String code, {String? version}) async {
+    final session = ScreeningSession.fromJson(
+      await api.request(
+        'POST',
+        '/api/v1/screening/sessions',
+        body: {'instrumentCode': code, 'instrumentVersion': ?version},
+      ) as Map<String, dynamic>,
+    );
+    if (session.instrumentCode != code ||
+        version != null && session.instrumentVersion != version) {
+      throw const InstrumentVersionUnavailable();
+    }
+    return session;
+  }
+
   Future<ScreeningSession> session(String id) async =>
       ScreeningSession.fromJson(
         await api.request('GET', '/api/v1/screening/sessions/$id')

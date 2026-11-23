@@ -73,7 +73,7 @@
   "refresh": "Refresh",
   "actionError": "We could not complete this action. Check your connection, refresh, and try again.",
   "demoCheckNotice": "This is a usability demonstration only. The response total is technical and has no psychological or diagnostic meaning.",
-  "clinicalToolsPending": "Clinical instruments such as HADS and PSS remain disabled until licensing and institution approval are complete.",
+  "clinicalToolsPending": "HADS and PSS-10 working forms are available in this development preview. Clinical use remains pending verified permissions, Arabic validation and institution approval.",
   "noInstruments": "No instrument is enabled",
   "startCheck": "Start demonstration",
   "demoLabel": "Demo · synthetic data",
@@ -87,7 +87,7 @@
   "technicalTotal": "Technical total: {score} of {max}",
   "ruleVersion": "Rule version: {version}",
   "noHistory": "Your history starts here",
-  "noHistoryBody": "Start a session from THRIVE Check. Your progress and demonstration results will appear here.",
+  "noHistoryBody": "Start a session from THRIVE Check. Your saved progress and results will appear here.",
   "completed": "Completed",
   "inProgress": "In progress",
   "viewResult": "View result",
@@ -308,5 +308,33 @@
   "resumeJourneyTitle": "Pick up where you left off",
   "pastSessionsTitle": "Your previous check-ins",
   "accountIntro": "Your space. Your choices.",
-  "referralsIntro": "Keep track of your support requests and the next step."
+  "referralsIntro": "Keep track of your support requests and the next step.",
+  "checkIntro": "Choose a questionnaire, review its purpose and recall period, and continue at your pace.",
+  "workingFormLabel": "Working form",
+  "workingFormNotice": "For development review only. The Arabic wording is an unvalidated working translation. Permissions and clinical use are unverified. Raw scores do not provide a diagnosis or an immediate safety assessment.",
+  "rawResultNotice": "These are server-calculated raw scores, without clinical interpretation. They do not determine access to support.",
+  "startQuestionnaire": "Start questionnaire",
+  "instrumentQuestionCount": "{count} questions",
+  "rawScoreValue": "Raw score: {score} of {max}",
+  "hadsTitle": "Anxiety and depressive symptoms (HADS)",
+  "pss10Title": "Perceived stress (PSS-10)",
+  "screeningVersionUnavailable": "We could not open this saved form version. Refresh your history and try again. Your saved answers have not changed.",
+  "screeningResultsTitle": "Your check-in results",
+  "@instrumentQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rawScoreValue": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  }
 }
